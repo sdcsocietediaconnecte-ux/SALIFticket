@@ -1,296 +1,181 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="SALIFticket">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>SALIFticket</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #0b132b;
-      color: #ffffff;
-      padding: 20px 18px 95px 18px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      padding-top: 15px;
-    }
-    .header h1 { font-size: 22px; margin: 0; letter-spacing: 0.5px; }
-    .header h1 span { color: #e63946; }
-    .card {
-      background-color: #1c2541;
-      border-radius: 15px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .stat-box {
-      background-color: #1c2541;
-      flex: 1;
-      padding: 12px 6px;
-      border-radius: 12px;
-      text-align: center;
-    }
-    .stat-box h2 { margin: 4px 0; color: #e63946; font-size: 19px; }
-    .stat-box p { margin: 0; font-size: 11px; color: #a8dadc; }
-    label { display: block; margin-bottom: 5px; font-size: 13px; color: #a8dadc; }
-    select, input {
-      width: 100%;
-      padding: 11px;
-      margin-bottom: 12px;
-      border-radius: 10px;
-      border: 1px solid #3a506b;
-      background-color: #0b132b;
-      color: white;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
-    button {
-      width: 100%;
-      padding: 13px;
-      background-color: #e63946;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .btn-blue { background-color: #3a506b; margin-top: 8px; }
-    .btn-green { background-color: #2a9d8f; margin-top: 8px; }
-    .msg-box {
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 15px;
-      font-size: 13px;
-      display: none;
-      text-align: center;
-    }
-    .msg-ok { background-color: rgba(76, 201, 240, 0.2); border: 1px solid #4cc9f0; color: #4cc9f0; }
-    .msg-err { background-color: rgba(230, 57, 70, 0.2); border: 1px solid #e63946; color: #ff8fa3; }
-    .ticket-result {
-      margin-top: 15px;
-      padding: 15px;
-      background-color: #0b132b;
-      border: 1px dashed #e63946;
-      border-radius: 10px;
-      text-align: center;
-      display: none;
-    }
-    .ticket-code { font-size: 24px; font-weight: bold; color: #4cc9f0; letter-spacing: 2px; }
-    .item-row {
-      background-color: #0b132b;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-left: 4px solid #4cc9f0;
-      font-size: 13px;
-    }
-    .nav-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: #1c2541;
-      display: flex;
-      border-top: 1px solid #3a506b;
-      padding: 8px 0 22px 0;
-      z-index: 100;
-    }
-    .nav-btn {
-      flex: 1;
-      background: none;
-      border: none;
-      color: #a8dadc;
-      font-size: 11px;
-      padding: 4px;
-    }
-    .nav-btn.active { color: #e63946; font-weight: bold; }
-    .page { display: none; }
-    .page.active { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SALIFticket">
+<title>SALIFticket</title>
+<style>
+body{margin:0;font-family:-apple-system,sans-serif;background:#0b132b;color:#fff;padding:20px 18px 95px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-top:10px}
+.hd h1{font-size:22px;margin:0}.hd span{color:#e63946}
+.card{background:#1c2541;border-radius:15px;padding:18px;margin-bottom:18px}
+.stats{display:flex;gap:8px;margin-bottom:18px}
+.st{background:#1c2541;flex:1;padding:12px 6px;border-radius:12px;text-align:center}
+.st h2{margin:4px 0;color:#e63946;font-size:19px}.st p{margin:0;font-size:11px;color:#a8dadc}
+label{display:block;margin-bottom:5px;font-size:13px;color:#a8dadc}
+select,input{width:100%;padding:11px;margin-bottom:12px;border-radius:10px;border:1px solid #3a506b;background:#0b132b;color:#fff;font-size:14px;box-sizing:border-box}
+button{width:100%;padding:13px;background:#e63946;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:bold}
+.b-bl{background:#3a506b;margin-top:8px}.b-gr{background:#2a9d8f;margin-top:8px}
+.msg{padding:12px;border-radius:10px;margin-bottom:15px;font-size:13px;display:none;text-align:center;background:#1c2541;border:1px solid #4cc9f0;color:#4cc9f0}
+.res{margin-top:15px;padding:15px;background:#0b132b;border:1px dashed #e63946;border-radius:10px;text-align:center;display:none}
+.code{font-size:24px;font-weight:bold;color:#4cc9f0;letter-spacing:2px}
+.row{background:#0b132b;padding:10px 12px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #4cc9f0;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1c2541;display:flex;border-top:1px solid #3a506b;padding:10px 0 24px;z-index:99}
+.nb{flex:1;background:none;border:none;color:#a8dadc;font-size:12px;padding:4px}
+.nb.act{color:#e63946;font-weight:bold}
+.pg{display:none}.pg.act{display:block}
+</style>
 </head>
 <body>
+<div class="hd"><h1>SALIF<span>ticket</span></h1><small style="color:#4cc9f0">● VPN RB951</small></div>
+<div id="notif" class="msg"></div>
 
-  <div class="header">
-    <h1>SALIF<span>ticket</span></h1>
-    <span style="color:#4cc9f0; font-size:11px;">● VPN RB951 Direct</span>
+<div id="p-tk" class="pg act">
+  <div class="stats">
+    <div class="st"><h2 id="n-rt">0</h2><p>Routeurs</p></div>
+    <div class="st"><h2 id="n-tk">0</h2><p>Tickets</p></div>
+    <div class="st"><h2 id="n-ca">0 F</h2><p>Recette</p></div>
   </div>
-
-  <div id="notif" class="msg-box"></div>
-
-  <!-- PAGE 1 : TICKETS -->
-  <div id="page-tickets" class="page active">
-    <div class="stats">
-      <div class="stat-box">
-        <h2 id="nb-routeurs">0</h2>
-        <p>Routeurs</p>
-      </div>
-      <div class="stat-box">
-        <h2 id="compteur-tickets">0</h2>
-        <p>Tickets</p>
-      </div>
-      <div class="stat-box">
-        <h2 id="total-caisse">0 F</h2>
-        <p>Recette</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;">Créer un Ticket</h3>
-      
-      <label>Choisir le routeur (RB951 ou L009) :</label>
-      <select id="select-routeur">
-        <option value="">-- Ajoutez d'abord un routeur --</option>
-      </select>
-
-      <label>Forfait / Tarif :</label>
-      <select id="forfait">
-        <option value="1h|200">1 Heure - 200 FCFA</option>
-        <option value="24h|500">24 Heures - 500 FCFA</option>
-        <option value="7j|2000">7 Jours - 2000 FCFA</option>
-      </select>
-
-      <button onclick="genererTicket()">+ Générer et Envoyer au MikroTik</button>
-
-      <div class="ticket-result" id="resultat">
-        <p style="margin:0 0 5px 0; font-size:12px;">Code d'accès Wi-Fi :</p>
-        <div class="ticket-code" id="code-affiche">----</div>
-        <p id="info-routeur" style="margin:8px 0 0 0; font-size:12px; color:#a8dadc;"></p>
-        <button class="btn-green" onclick="copierDernierTicket()" style="margin-top:10px; padding:10px; font-size:13px;">📋 Copier le ticket</button>
-      </div>
+  <div class="card">
+    <h3 style="margin-top:0">Créer un Ticket</h3>
+    <label>Routeur (RB951 ou L009) :</label>
+    <select id="sel-rt"><option value="">-- Ajoutez un routeur --</option></select>
+    <label>Forfait :</label>
+    <select id="forf">
+      <option value="1h|200">1 Heure - 200 FCFA</option>
+      <option value="24h|500">24 Heures - 500 FCFA</option>
+      <option value="7j|2000">7 Jours - 2000 FCFA</option>
+    </select>
+    <button id="btn-gen">+ Générer et Envoyer</button>
+    <div class="res" id="res">
+      <small>Code Wi-Fi :</small><div class="code" id="c-aff">----</div>
+      <p id="inf-rt" style="font-size:12px;color:#a8dadc"></p>
+      <button class="b-gr" id="btn-cp">📋 Copier le ticket</button>
     </div>
   </div>
+</div>
 
-  <!-- PAGE 2 : RAPPORT -->
-  <div id="page-rapport" class="page">
-    <div class="card">
-      <h3 style="margin-top:0;">📊 Rapport des Ventes</h3>
-      <div class="stats">
-        <div class="stat-box">
-          <h2 id="rap-nb">0</h2>
-          <p>Tickets vendus</p>
-        </div>
-        <div class="stat-box">
-          <h2 id="rap-montant">0 FCFA</h2>
-          <p>Total Caisse</p>
-        </div>
-      </div>
-      <button class="btn-green" onclick="exporterRapport()">📤 Copier le rapport complet</button>
-      <button class="btn-blue" onclick="viderRapport()">🗑️ Réinitialiser le rapport</button>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;">Historique détaillé</h3>
-      <div id="liste-rapport">
-        <p style="color:#a8dadc; font-size:13px;">Aucune vente enregistrée.</p>
-      </div>
-    </div>
+<div id="p-rp" class="pg">
+  <div class="card">
+    <h3 style="margin-top:0">📊 Rapport des Ventes</h3>
+    <div id="lst-rp"><p style="color:#a8dadc;font-size:13px">Aucune vente.</p></div>
+    <button class="b-gr" id="btn-exp">📤 Copier le rapport</button>
+    <button class="b-bl" id="btn-vid">🗑️ Vider le rapport</button>
   </div>
+</div>
 
-  <!-- PAGE 3 : ROUTEURS & VPN RB951 -->
-  <div id="page-routeurs" class="page">
-    <div class="card">
-      <h3 style="margin-top:0;">+ Ajouter RB951 ou L009</h3>
-      <label>Nom du routeur :</label>
-      <input type="text" id="nom-routeur" placeholder="Ex: RB951 Principal ou L009">
-
-      <label>IP dans le VPN RB951 (ex: 10.50.0.1) :</label>
-      <input type="text" id="ip-routeur" value="10.50.0.1">
-
-      <label>Utilisateur API :</label>
-      <input type="text" id="user-routeur" value="admin">
-
-      <label>Mot de passe MikroTik :</label>
-      <input type="password" id="pass-routeur" placeholder="Mot de passe">
-
-      <button onclick="ajouterRouteur()">Enregistrer le routeur</button>
-      <button class="btn-blue" onclick="testerConnexion()">🔄 Tester le VPN du RB951</button>
-      <div id="test-resultat" style="margin-top:10px; font-size:12px; color:#4cc9f0;"></div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;">Mes Routeurs Enregistrés</h3>
-      <div id="liste-routeurs">
-        <p style="color:#a8dadc; font-size:13px;">Aucun routeur enregistré.</p>
-      </div>
-    </div>
+<div id="p-rt" class="pg">
+  <div class="card">
+    <h3 style="margin-top:0">+ Ajouter RB951 / L009</h3>
+    <label>Nom :</label><input id="nm-rt" placeholder="Ex: RB951 Principal">
+    <label>IP VPN (ex: 10.50.0.1) :</label><input id="ip-rt" value="10.50.0.1">
+    <label>Utilisateur :</label><input id="us-rt" value="admin">
+    <label>Mot de passe :</label><input type="password" id="ps-rt" placeholder="Mot de passe">
+    <button id="btn-add">Enregistrer le routeur</button>
+    <button class="b-bl" id="btn-tst">🔄 Tester le VPN RB951</button>
+    <div id="tst-res" style="margin-top:10px;font-size:12px;color:#4cc9f0"></div>
   </div>
+  <div class="card"><h3 style="margin-top:0">Mes Routeurs</h3><div id="lst-rt"></div></div>
+</div>
 
-  <!-- MENU DU BAS -->
-  <div class="nav-bar">
-    <button class="nav-btn active" id="btn-tab-tickets" onclick="changerOnglet('tickets')">🎟️ Tickets</button>
-    <button class="nav-btn" id="btn-tab-rapport" onclick="changerOnglet('rapport')">📊 Rapport</button>
-    <button class="nav-btn" id="btn-tab-routeurs" onclick="changerOnglet('routeurs')">📡 Routeurs & VPN</button>
-  </div>
+<div class="nav">
+  <button class="nb act" id="t-tk">🎟️ Tickets</button>
+  <button class="nb" id="t-rp">📊 Rapport</button>
+  <button class="nb" id="t-rt">📡 Routeurs & VPN</button>
+</div>
 
-  <script>
-    let routeurs = JSON.parse(localStorage.getItem('mes_routeurs')) || [];
-    let historique = JSON.parse(localStorage.getItem('historique_ventes')) || [];
-    let dernierTicketTexte = '';
+<script>
+var rts=JSON.parse(localStorage.getItem('rts')||'[]');
+var hst=JSON.parse(localStorage.getItem('hst')||'[]');
+var lastTxt='';
 
-    function notifier(texte, erreur = false) {
-      const box = document.getElementById('notif');
-      box.innerText = texte;
-      box.className = 'msg-box ' + (erreur ? 'msg-err' : 'msg-ok');
-      box.style.display = 'block';
-      setTimeout(() => { box.style.display = 'none'; }, 3500);
+function msg(t){var b=document.getElementById('notif');b.innerText=t;b.style.display='block';setTimeout(function(){b.style.display='none'},3000);}
+
+function tab(id){
+  document.getElementById('p-tk').className='pg'+(id=='tk'?' act':'');
+  document.getElementById('p-rp').className='pg'+(id=='rp'?' act':'');
+  document.getElementById('p-rt').className='pg'+(id=='rt'?' act':'');
+  document.getElementById('t-tk').className='nb'+(id=='tk'?' act':'');
+  document.getElementById('t-rp').className='nb'+(id=='rp'?' act':'');
+  document.getElementById('t-rt').className='nb'+(id=='rt'?' act':'');
+  maj();
+}
+
+document.getElementById('t-tk').onclick=function(){tab('tk')};
+document.getElementById('t-rp').onclick=function(){tab('rp')};
+document.getElementById('t-rt').onclick=function(){tab('rt')};
+
+function maj(){
+  document.getElementById('n-rt').innerText=rts.length;
+  document.getElementById('n-tk').innerText=hst.length;
+  var tot=0;for(var i=0;i<hst.length;i++)tot+=hst[i].p;
+  document.getElementById('n-ca').innerText=tot+' F';
+
+  var lr=document.getElementById('lst-rt'),sr=document.getElementById('sel-rt');
+  if(!rts.length){lr.innerHTML='<p style="color:#a8dadc;font-size:13px">Aucun routeur.</p>';sr.innerHTML='<option value="">-- Ajoutez un routeur --</option>';}
+  else{
+    lr.innerHTML='';sr.innerHTML='';
+    for(var i=0;i<rts.length;i++){
+      lr.innerHTML+='<div class="row"><div><b>'+rts[i].n+'</b><br><small>'+rts[i].ip+'</small></div><button onclick="delRt('+i+')" style="width:auto;padding:6px 10px;background:#3a506b">X</button></div>';
+      sr.innerHTML+='<option value="'+i+'">'+rts[i].n+'</option>';
     }
-
-    function changerOnglet(onglet) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('page-' + onglet).classList.add('active');
-      document.getElementById('btn-tab-' + onglet).classList.add('active');
-      if (onglet === 'rapport') afficherRapport();
+  }
+  var lh=document.getElementById('lst-rp');
+  if(!hst.length)lh.innerHTML='<p style="color:#a8dadc;font-size:13px">Aucune vente.</p>';
+  else{
+    lh.innerHTML='';
+    for(var i=0;i<hst.length;i++){
+      lh.innerHTML+='<div class="row"><div><b>'+hst[i].c+'</b> - '+hst[i].f+' ('+hst[i].p+' F)<br><small>'+hst[i].r+' • '+hst[i].d+'</small></div><small>'+hst[i].s+'</small></div>';
     }
+  }
+}
 
-    async function testerConnexion() {
-      const resDiv = document.getElementById('test-resultat');
-      if (routeurs.length === 0) {
-        resDiv.innerHTML = '<span style="color:#ff8fa3;">Aucun routeur enregistré.</span>';
-        return;
-      }
-      resDiv.innerHTML = 'Test du VPN RB951 en cours...';
-      let rapport = '';
-      for (let r of routeurs) {
-        try {
-          const auth = btoa(r.user + ':' + r.pass);
-          const ctrl = new AbortController();
-          setTimeout(() => ctrl.abort(), 3500);
-          const rep = await fetch(`https://${r.ip}/rest/system/identity`, {
-            headers: { 'Authorization': 'Basic ' + auth },
-            signal: ctrl.signal
-          });
-          if (rep.ok) {
-            rapport += `✅ <strong>${r.nom}</strong> (${r.ip}) : Connecté via VPN RB951<br>`;
-          } else {
-            rapport += `⚠️ <strong>${r.nom}</strong> (${r.ip}) : Mot de passe incorrect<br>`;
-          }
-        } catch (e) {
-          rapport += `❌ <strong>${r.nom}</strong> (${r.ip}) : Activez le VPN RB951 dans Réglages iPhone<br>`;
-        }
-      }
-      resDiv.innerHTML = rapport;
-    }
+window.delRt=function(i){rts.splice(i,1);localStorage.setItem('rts',JSON.stringify(rts));maj();msg('Routeur supprimé');};
 
-    function ajouterRouteur() {
-      const nom = document.getElementById('nom-routeur').value.trim();
-      const ip = document.getElementById('ip-routeur').value.trim();
-      const user = document.getElementById('user-routeur').value.trim();
+document.getElementById('btn-add').onclick=function(){
+  var n=document.getElementById('nm-rt').value.trim(),ip=document.getElementById('ip-rt').value.trim(),u=document.getElementById('us-rt').value.trim(),p=document.getElementById('ps-rt').value;
+  if(!n||!ip){msg('Entrez le nom et l’IP');return;}
+  rts.push({n:n,ip:ip,u:u,p:p});localStorage.setItem('rts',JSON.stringify(rts));
+  document.getElementById('nm-rt').value='';document.getElementById('ps-rt').value='';
+  maj();msg('Routeur ajouté !');
+};
+
+document.getElementById('btn-tst').onclick=async function(){
+  var d=document.getElementById('tst-res');if(!rts.length){d.innerText='Ajoutez un routeur.';return;}
+  d.innerText='Test VPN...';var txt='';
+  for(var i=0;i':'⚠️ '+rts[i].n+' Mot de passe faux<br>';
+    }catch(e){txt+='❌ '+rts[i].n+' Hors ligne (Activez VPN)<br>';}
+  }
+  d.innerHTML=txt;
+};
+
+document.getElementById('btn-gen').onclick=async function(){
+  var idx=document.getElementById('sel-rt').value;
+  if(idx===''){msg('Ajoutez d’abord un routeur');tab('rt');return;}
+  var r=rts[idx],fp=document.getElementById('forf').value.split('|'),f=fp[0],p=parseInt(fp[1]);
+  var ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';
+  for(var i=0;i<6;i++)c+=ch.charAt(Math.floor(Math.random()*ch.length));
+  var st='Local';
+  try{
+    var rep=await fetch('https://'+r.ip+'/rest/ip/hotspot/user/add',{method:'POST',headers:{'Authorization':'Basic '+btoa(r.u+':'+r.p),'Content-Type':'application/json'},body:JSON.stringify({name:c,password:c,profile:f})});
+    if(rep.ok)st='MikroTik OK';
+  }catch(e){}
+  var dt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  hst.unshift({c:c,r:r.n,f:f,p:p,d:dt,s:st});localStorage.setItem('hst',JSON.stringify(hst));
+  lastTxt='🎟️ SALIFticket : '+c+' ('+f+' - '+p+' FCFA)';
+  document.getElementById('c-aff').innerText=c;document.getElementById('inf-rt').innerText=r.n+' | '+f+' | '+st;
+  document.getElementById('res').style.display='block';maj();msg('Ticket généré !');
+};
+
+document.getElementById('btn-cp').onclick=function(){navigator.clipboard.writeText(lastTxt);msg('Ticket copié !');};
+document.getElementById('btn-exp').onclick=function(){
+  var t='📊 RAPPORT SALIFticket\n';for(var i=0;i<hst.length;i++)t+=hst[i].d+' | '+hst[i].c+' | '+hst[i].p+'F\n';
+  navigator.clipboard.writeText(t);msg('Rapport copié !');
+};
+document.getElementById('btn-vid').onclick=function(){hst=[];localStorage.setItem('hst','[]');maj();msg('Rapport vidé');};
+maj();
+</script>
+</body>
+</html>
