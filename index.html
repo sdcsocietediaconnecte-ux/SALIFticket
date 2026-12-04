@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SALIFticket">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>SALIFticket</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b132b;
+      color: #ffffff;
+      padding: 20px 18px 95px 18px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-top: 15px;
+    }
+    .header h1 { font-size: 22px; margin: 0; letter-spacing: 0.5px; }
+    .header h1 span { color: #e63946; }
+    .card {
+      background-color: #1c2541;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background-color: #1c2541;
+      flex: 1;
+      padding: 12px 6px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .stat-box h2 { margin: 4px 0; color: #e63946; font-size: 19px; }
+    .stat-box p { margin: 0; font-size: 11px; color: #a8dadc; }
+    label { display: block; margin-bottom: 5px; font-size: 13px; color: #a8dadc; }
+    select, input {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid #3a506b;
+      background-color: #0b132b;
+      color: white;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      background-color: #e63946;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-blue { background-color: #3a506b; margin-top: 8px; }
+    .btn-green { background-color: #2a9d8f; margin-top: 8px; }
+    .msg-box {
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      display: none;
+      text-align: center;
+    }
+    .msg-ok { background-color: rgba(76, 201, 240, 0.2); border: 1px solid #4cc9f0; color: #4cc9f0; }
+    .msg-err { background-color: rgba(230, 57, 70, 0.2); border: 1px solid #e63946; color: #ff8fa3; }
+    .ticket-result {
+      margin-top: 15px;
+      padding: 15px;
+      background-color: #0b132b;
+      border: 1px dashed #e63946;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+    }
+    .ticket-code { font-size: 24px; font-weight: bold; color: #4cc9f0; letter-spacing: 2px; }
+    .item-row {
+      background-color: #0b132b;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #4cc9f0;
+      font-size: 13px;
+    }
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #1c2541;
+      display: flex;
+      border-top: 1px solid #3a506b;
+      padding: 8px 0 22px 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #a8dadc;
+      font-size: 11px;
+      padding: 4px;
+    }
+    .nav-btn.active { color: #e63946; font-weight: bold; }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>SALIF<span>ticket</span></h1>
+    <span style="color:#4cc9f0; font-size:11px;">● VPN RB951 Direct</span>
+  </div>
+
+  <div id="notif" class="msg-box"></div>
+
+  <!-- PAGE 1 : TICKETS -->
+  <div id="page-tickets" class="page active">
+    <div class="stats">
+      <div class="stat-box">
+        <h2 id="nb-routeurs">0</h2>
+        <p>Routeurs</p>
+      </div>
+      <div class="stat-box">
+        <h2 id="compteur-tickets">0</h2>
+        <p>Tickets</p>
+      </div>
+      <div class="stat-box">
+        <h2 id="total-caisse">0 F</h2>
+        <p>Recette</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Créer un Ticket</h3>
+      
+      <label>Choisir le routeur (RB951 ou L009) :</label>
+      <select id="select-routeur">
+        <option value="">-- Ajoutez d'abord un routeur --</option>
+      </select>
+
+      <label>Forfait / Tarif :</label>
+      <select id="forfait">
+        <option value="1h|200">1 Heure - 200 FCFA</option>
+        <option value="24h|500">24 Heures - 500 FCFA</option>
+        <option value="7j|2000">7 Jours - 2000 FCFA</option>
+      </select>
+
+      <button onclick="genererTicket()">+ Générer et Envoyer au MikroTik</button>
+
+      <div class="ticket-result" id="resultat">
+        <p style="margin:0 0 5px 0; font-size:12px;">Code d'accès Wi-Fi :</p>
+        <div class="ticket-code" id="code-affiche">----</div>
+        <p id="info-routeur" style="margin:8px 0 0 0; font-size:12px; color:#a8dadc;"></p>
+        <button class="btn-green" onclick="copierDernierTicket()" style="margin-top:10px; padding:10px; font-size:13px;">📋 Copier le ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 : RAPPORT -->
+  <div id="page-rapport" class="page">
+    <div class="card">
+      <h3 style="margin-top:0;">📊 Rapport des Ventes</h3>
+      <div class="stats">
+        <div class="stat-box">
+          <h2 id="rap-nb">0</h2>
+          <p>Tickets vendus</p>
+        </div>
+        <div class="stat-box">
+          <h2 id="rap-montant">0 FCFA</h2>
+          <p>Total Caisse</p>
+        </div>
+      </div>
+      <button class="btn-green" onclick="exporterRapport()">📤 Copier le rapport complet</button>
+      <button class="btn-blue" onclick="viderRapport()">🗑️ Réinitialiser le rapport</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Historique détaillé</h3>
+      <div id="liste-rapport">
+        <p style="color:#a8dadc; font-size:13px;">Aucune vente enregistrée.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 : ROUTEURS & VPN RB951 -->
+  <div id="page-routeurs" class="page">
+    <div class="card">
+      <h3 style="margin-top:0;">+ Ajouter RB951 ou L009</h3>
+      <label>Nom du routeur :</label>
+      <input type="text" id="nom-routeur" placeholder="Ex: RB951 Principal ou L009">
+
+      <label>IP dans le VPN RB951 (ex: 10.50.0.1) :</label>
+      <input type="text" id="ip-routeur" value="10.50.0.1">
+
+      <label>Utilisateur API :</label>
+      <input type="text" id="user-routeur" value="admin">
+
+      <label>Mot de passe MikroTik :</label>
+      <input type="password" id="pass-routeur" placeholder="Mot de passe">
+
+      <button onclick="ajouterRouteur()">Enregistrer le routeur</button>
+      <button class="btn-blue" onclick="testerConnexion()">🔄 Tester le VPN du RB951</button>
+      <div id="test-resultat" style="margin-top:10px; font-size:12px; color:#4cc9f0;"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Mes Routeurs Enregistrés</h3>
+      <div id="liste-routeurs">
+        <p style="color:#a8dadc; font-size:13px;">Aucun routeur enregistré.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU DU BAS -->
+  <div class="nav-bar">
+    <button class="nav-btn active" id="btn-tab-tickets" onclick="changerOnglet('tickets')">🎟️ Tickets</button>
+    <button class="nav-btn" id="btn-tab-rapport" onclick="changerOnglet('rapport')">📊 Rapport</button>
+    <button class="nav-btn" id="btn-tab-routeurs" onclick="changerOnglet('routeurs')">📡 Routeurs & VPN</button>
+  </div>
+
+  <script>
+    let routeurs = JSON.parse(localStorage.getItem('mes_routeurs')) || [];
+    let historique = JSON.parse(localStorage.getItem('historique_ventes')) || [];
+    let dernierTicketTexte = '';
+
+    function notifier(texte, erreur = false) {
+      const box = document.getElementById('notif');
+      box.innerText = texte;
+      box.className = 'msg-box ' + (erreur ? 'msg-err' : 'msg-ok');
+      box.style.display = 'block';
+      setTimeout(() => { box.style.display = 'none'; }, 3500);
+    }
+
+    function changerOnglet(onglet) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + onglet).classList.add('active');
+      document.getElementById('btn-tab-' + onglet).classList.add('active');
+      if (onglet === 'rapport') afficherRapport();
+    }
+
+    async function testerConnexion() {
+      const resDiv = document.getElementById('test-resultat');
+      if (routeurs.length === 0) {
+        resDiv.innerHTML = '<span style="color:#ff8fa3;">Aucun routeur enregistré.</span>';
+        return;
+      }
+      resDiv.innerHTML = 'Test du VPN RB951 en cours...';
+      let rapport = '';
+      for (let r of routeurs) {
+        try {
+          const auth = btoa(r.user + ':' + r.pass);
+          const ctrl = new AbortController();
+          setTimeout(() => ctrl.abort(), 3500);
+          const rep = await fetch(`https://${r.ip}/rest/system/identity`, {
+            headers: { 'Authorization': 'Basic ' + auth },
+            signal: ctrl.signal
+          });
+          if (rep.ok) {
+            rapport += `✅ <strong>${r.nom}</strong> (${r.ip}) : Connecté via VPN RB951<br>`;
+          } else {
+            rapport += `⚠️ <strong>${r.nom}</strong> (${r.ip}) : Mot de passe incorrect<br>`;
+          }
+        } catch (e) {
+          rapport += `❌ <strong>${r.nom}</strong> (${r.ip}) : Activez le VPN RB951 dans Réglages iPhone<br>`;
+        }
+      }
+      resDiv.innerHTML = rapport;
+    }
+
+    function ajouterRouteur() {
+      const nom = document.getElementById('nom-routeur').value.trim();
+      const ip = document.getElementById('ip-routeur').value.trim();
+      const user = document.getElementById('user-routeur').value.trim();
